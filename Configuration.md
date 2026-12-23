@@ -10,7 +10,7 @@ Almost everything is set in the interface. Only details of the environment come 
 | `RESOLVER_DIR` | empty | shared directory of both containers; enables the own resolver |
 | `RESOLVER_HOST` | `resolver` | name or address of the resolver container |
 | `RESOLVER_PORT` | `53` | port of the resolver inside the container |
-| `OPNSENSE_URL`, `OPNSENSE_API_KEY(_FILE)`, `OPNSENSE_API_SECRET(_FILE)` | empty | replace the values stored in the interface |
+| `OPNSENSE_URL`, `OPNSENSE_API_KEY(_FILE)`, `OPNSENSE_API_SECRET(_FILE)` | empty | replace the values stored in the interface; an address set here may be internal |
 | `OIDC_CLIENT_SECRET(_FILE)` | empty | replaces the client secret stored in the interface |
 | `AUTH_LOG_FILE` | empty | writes logins to a file, for example `/data/auth.log` |
 | `LISTEN_ADDRESS` | `:8080` | address of the web server |
@@ -25,9 +25,17 @@ Almost everything is set in the interface. Only details of the environment come 
 | Edit DNS | also change zones, records, aliases and templates |
 | Administration | everything, including resolver, users and settings |
 
+### Forgotten password
+
+If nobody can sign in any more, this command sets a new random password for the emergency administrator and ends the sessions of the account. Another local account can be named at the end.
+
+```sh
+docker exec unbound-dns-manager unbound-dns-manager reset-password
+```
+
 ## Login with OpenID Connect
 
-**Settings → Login** connects Keycloak, Microsoft Entra ID or any other OpenID Connect provider. The page shows the addresses to enter at the provider. Groups or roles of the provider are assigned to the roles above. The local login remains available at `/login?local=1`.
+**Settings → Login** connects Keycloak, Microsoft Entra ID or any other OpenID Connect provider. The page shows the addresses to enter at the provider. Groups or roles of the provider are assigned to the roles above. If the provider has an address in the internal network, tick **Allow internal address**. The local login remains available at `/login?local=1`.
 
 ## fail2ban
 

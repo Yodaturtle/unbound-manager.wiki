@@ -10,4 +10,4 @@ Unbound DNS Manager is a web interface for [Unbound](https://nlnetlabs.nl/projec
 - [[Configuration]] – environment variables, users, login, retention
 - [[Build from Source]] – build the image or the program yourself
 
-> **Built with AI.** This software, including its logo, was developed with the help of AI. It is tested automatically, but it has not been audited independently.
+> **Built with AI.** This software, including its logo, was developed with the help of AI. It is tested automatically, but it has not been audited independently. Check it before you use it in a critical environment.

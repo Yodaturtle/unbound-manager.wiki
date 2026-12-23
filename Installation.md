@@ -53,7 +53,7 @@ The interface listens on `127.0.0.1:8080`. Point your reverse proxy there.
 ## 5. First steps
 
 1. Open the application and create the administrator account. Until then, anyone who reaches the address can do this, so finish this step before you make the application available.
-2. Open **Settings → Connection**, check the own resolver or the firewall and select **Activate**. Saving a connection does not activate it.
+2. Open **Settings → Connection**, check the own resolver or the firewall and select **Activate**. Saving a connection does not activate it. If the firewall has an address in the internal network, tick **Allow internal address**.
 3. If the firewall uses a certificate of its own, compare the shown fingerprint with the one on the firewall and confirm it.
 4. For the own resolver: enter the address of the host as DNS server in your DHCP settings.
 
